@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-contacts" viewBox="0 0 24 24">
+      <rect x="4" y="2.5" width="14.5" height="19" rx="3" fill="currentColor"/>
+      <circle cx="11.25" cy="9.2" r="2.6" fill="var(--cut)"/>
+      <path d="M6.8 17.2c0-2.3 2.08-3.6 4.45-3.6s4.45 1.3 4.45 3.6z" fill="var(--cut)"/>
+      <rect x="20" y="6" width="1.7" height="3" rx=".85" fill="currentColor"/>
+      <rect x="20" y="10.5" width="1.7" height="3" rx=".85" fill="currentColor"/>
+      <rect x="20" y="15" width="1.7" height="3" rx=".85" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <main class="wrap">
+
+    
+    <header class="header">
+      <div class="logo"><svg class="ci" aria-hidden="true"><use href="#icon-contacts"/></svg></div>
+      <h1 class="title">Contact<span>Hub</span></h1>
+      <button class="btn primary add-btn" id="openAdd">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+        Add
+      </button>
+      
+      <button class="avatar" id="profileBtn" aria-label="Change profile photo" title="Change profile photo">
+        <img id="profileImg" alt="" hidden>
+        <svg id="profileIcon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+      </button>
+      <input type="file" id="profileFile" accept="image/*" hidden>
+    </header>
+
+    
+    <section class="stats" aria-label="Summary">
+      <div class="stat">
+        <i class="stat-icon" style="background: var(--blue)">👥</i>
+        <div><small>Total</small><b id="sTotal">0</b></div>
+      </div>
+      <div class="stat">
+        <i class="stat-icon" style="background: var(--amber)">★</i>
+        <div><small>Favorites</small><b id="sFav">0</b></div>
+      </div>
+      <div class="stat">
+        <i class="stat-icon" style="background: var(--red)">♥</i>
+        <div><small>Emergency</small><b id="sEmg">0</b></div>
+      </div>
+    </section>
+
+    
+    <h2>All Contacts</h2>
+    <p class="sub" id="sub">Manage and organize your 0 contacts</p>
+    <input class="search" id="q" placeholder="Search by name, phone, or email..." aria-label="Search contacts">
+
+    <div class="list" id="list"></div>
+
+    <div class="empty" id="empty">
+      <div class="empty-icon"><svg class="ci" aria-hidden="true"><use href="#icon-contacts"/></svg></div>
+      <b>No contacts found</b>
+      Click "Add Contact" to get started
+    </div>
+
+    
+    <section class="panel fav">
+      <div class="panel-head">
+        <i class="panel-icon" style="background: var(--amber)">★</i>
+        <div><b>Favorites</b><small>Quick access</small></div>
+      </div>
+      <div class="panel-body" id="favBox"></div>
+    </section>
+
+    
+    <section class="panel emg">
+      <div class="panel-head">
+        <i class="panel-icon" style="background: var(--red)">♥</i>
+        <div><b>Emergency</b><small>Urgent contacts</small></div>
+      </div>
+      <div class="panel-body" id="emgBox"></div>
+    </section>
+
+  </main>
+
+  
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New Contact</h3>
+        <button class="ib" id="close" aria-label="Close">✕</button>
+      </div>
+
+      <input type="hidden" id="id">
+
+      <div class="photo">
+        <img id="pv" alt="Contact photo">
+        <button type="button" class="btn photo-btn" id="pbtn">📷 Change Photo</button>
+        <input type="file" id="pf" accept="image/*" hidden>
+      </div>
+
+      <label for="name">Full Name <span class="req">*</span></label>
+      <input class="field" id="name" placeholder="Enter full name">
+
+      <label for="phone">Phone Number <span class="req">*</span></label>
+      <input class="field" id="phone" type="tel" placeholder="e.g., 01012345678">
+
+      <label for="email">Email Address</label>
+      <input class="field" id="email" type="email" placeholder="name@example.com">
+
+      <label for="addr">Address</label>
+      <input class="field" id="addr" placeholder="Enter address">
+
+      <label for="grp">Group</label>
+      <select class="field" id="grp">
+        <option value="">Select a group</option>
+        <option>Family</option>
+        <option>Friends</option>
+        <option>Work</option>
+        <option>School</option>
+        <option>Other</option>
+      </select>
+
+      <label for="notes">Notes</label>
+      <textarea class="field" id="notes" placeholder="Add notes about this contact"></textarea>
+
+      <div class="checks">
+        <label><input type="checkbox" id="fav"> ⭐ Favorite</label>
+        <label><input type="checkbox" id="emg"> ❤️ Emergency</label>
+      </div>
+
+      <div class="error" id="err" role="alert"></div>
+
+      <div class="actions">
+        <button class="btn primary" id="save">✓ Save Contact</button>
+        <button class="btn ghost" id="cancel">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
